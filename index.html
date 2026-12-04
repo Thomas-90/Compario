@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Compario — Comparez mieux. Achetez au bon moment.</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--panel2:#edf2f8;--text:#172235;--muted:#68758a;--line:#dfe6ef;--blue:#315efb;--blue2:#2449d8;--green:#13865b;--red:#d94a56;--shadow:0 12px 35px rgba(30,48,80,.08)}
+[data-theme="dark"]{--bg:#0e1624;--panel:#172235;--panel2:#202e43;--text:#edf3ff;--muted:#a5b2c7;--line:#2c3b52;--blue:#7794ff;--blue2:#5d7cf0;--green:#56c99a;--red:#ff7b83;--shadow:0 12px 35px rgba(0,0,0,.2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;transition:background .2s,color .2s}
+button,input,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:850;letter-spacing:-1px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#4778ff,#1d49dd);display:grid;place-items:center;color:#fff;font-weight:900}.navlinks{display:flex;gap:24px;color:var(--muted);font-weight:600}.navlinks a:hover{color:var(--blue)}.navright{display:flex;align-items:center;gap:9px}
+.btn{padding:10px 15px;border-radius:11px;font-weight:700;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.primary:hover{background:var(--blue2)}.btn.small{padding:7px 10px;font-size:13px}.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.hero{padding:66px 0 42px;background:radial-gradient(ellipse at 75% 15%,rgba(70,112,255,.17),transparent 40%),var(--bg)}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(49,94,251,.1);color:var(--blue);padding:7px 11px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.04;letter-spacing:-2.7px;margin:18px 0}.gradient{color:var(--blue)}.lead{font-size:18px;color:var(--muted);max-width:630px}.searchbox{display:flex;gap:8px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-top:27px;max-width:660px}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);padding:9px 10px}.quick{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:13px}.quick button{background:var(--panel2);color:var(--muted);padding:6px 10px;border-radius:99px}
+.hero-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);transform:rotate(1deg)}.hero-card-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.deal-price{font-size:38px;font-weight:850;letter-spacing:-1px}.green{color:var(--green)}.spark{height:110px;width:100%;margin:12px 0}.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);padding:10px;border-radius:12px}.stat b{display:block;font-size:17px}.stat span{font-size:11px;color:var(--muted)}
+section{padding:38px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-head h2{font-size:27px;letter-spacing:-.8px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted)}.tag{display:inline-flex;align-items:center;padding:5px 9px;border-radius:99px;background:var(--panel2);font-size:11px;font-weight:800;color:var(--muted)}.tag.greenbg{background:rgba(19,134,91,.12);color:var(--green)}.tag.bluebg{background:rgba(49,94,251,.12);color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}.product-art{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,var(--panel2),rgba(70,112,255,.08));font-size:68px;position:relative}.product-art small{position:absolute;top:12px;left:12px;font-size:11px}.product-body{padding:17px;display:flex;flex-direction:column;flex:1}.product h3{margin:8px 0 4px;font-size:17px}.sub{color:var(--muted);font-size:13px}.price-row{display:flex;align-items:baseline;gap:9px;margin:14px 0 4px}.price{font-size:25px;font-weight:850;letter-spacing:-.7px}.old{color:var(--muted);text-decoration:line-through;font-size:13px}.product-actions{display:flex;gap:8px;margin-top:auto;padding-top:14px}.product-actions button{flex:1}.product-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.panel h3{margin:0 0 5px}.muted{color:var(--muted)}.chart-wrap{height:205px;margin-top:12px}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-grid{stroke:var(--line);stroke-dasharray:4 5}.chart-line{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-fill{fill:rgba(49,94,251,.10)}.legend{display:flex;gap:15px;color:var(--muted);font-size:12px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:5px}
+.timeline{display:grid;gap:12px;margin-top:15px}.event{display:flex;gap:12px;align-items:flex-start}.event-mark{width:11px;height:11px;border-radius:50%;background:var(--blue);margin-top:5px;box-shadow:0 0 0 4px rgba(49,94,251,.12)}.event strong{display:block}.event small{color:var(--muted)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}.filters input,.filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px}.comparebar{position:sticky;bottom:12px;z-index:8;background:var(--text);color:var(--bg);padding:12px 16px;border-radius:15px;display:none;align-items:center;justify-content:space-between;box-shadow:var(--shadow);margin-top:20px}.comparebar.show{display:flex}.comparebar .btn{background:var(--blue);color:white;border:0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:19px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}.feature-icon{font-size:25px}.feature h3{margin:9px 0 4px}.feature p{margin:0;color:var(--muted);font-size:13px}
+.pro-banner{background:linear-gradient(120deg,#172b63,#315efb);color:white;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.pro-banner p{color:#d7e1ff;max-width:650px}.pro-banner .btn{background:white;color:#234bd8;border:0}
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:18px}.quiz-controls{display:grid;gap:13px}.quiz label{font-weight:700;font-size:13px;display:block;margin-bottom:6px}.quiz select{width:100%;padding:11px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(5,12,25,.6);display:none;place-items:center;padding:20px;z-index:20}.modal.open{display:grid}.modal-card{width:min(720px,100%);max-height:85vh;overflow:auto;background:var(--panel);border-radius:20px;padding:22px;border:1px solid var(--line)}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0}.compare-table{width:100%;border-collapse:collapse;margin-top:15px}.compare-table th,.compare-table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}.compare-table th{color:var(--muted)}.notice{background:var(--panel2);border-radius:12px;padding:12px;color:var(--muted);font-size:12px;margin-top:15px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero-grid,.two-col,.quiz{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.hero{padding-top:45px}}
+@media(max-width:560px){.wrap{padding:0 15px}.grid,.feature-grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1.6px}.hero-card{transform:none}.nav{height:64px}.brand{font-size:20px}.navright .btn{display:none}.section-head{align-items:flex-start;flex-direction:column}.pro-banner{grid-template-columns:1fr}.searchbox{flex-wrap:wrap}.searchbox input{flex-basis:100%}.searchbox button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="logo">C</span> compario</a>
+  <nav class="navlinks"><a href="#produits">Comparer</a><a href="#prix">Historique des prix</a><a href="#promotions">Promotions</a><a href="#pro">Compario Pro</a></nav>
+  <div class="navright"><button class="iconbtn" id="themeBtn" aria-label="Changer le thème">☾</button><button class="btn" onclick="scrollToId('produits')">Explorer</button><button class="btn primary" onclick="showToast('La création de compte sera disponible dans une prochaine version.')">Connexion</button></div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+ <div><span class="eyebrow">✦ Le comparateur qui regarde aussi l'historique</span>
+  <h1>Comparez mieux.<br><span class="gradient">Achetez au bon moment.</span></h1>
+  <p class="lead">Comparez les produits, suivez les prix et découvrez si une promotion est vraiment intéressante. Toute l'année, pas seulement pendant le Black Friday.</p>
+  <div class="searchbox"><input id="searchInput" placeholder="Rechercher un smartphone, un ordinateur, un lave-linge…" aria-label="Rechercher un produit"><button class="btn primary" onclick="doSearch()">Rechercher →</button></div>
+  <div class="quick"><span>Populaires :</span><button onclick="quickSearch('smartphone')">Smartphones</button><button onclick="quickSearch('ordinateur')">Ordinateurs</button><button onclick="quickSearch('lave-linge')">Lave-linge</button><button onclick="quickSearch('télévision')">Télévisions</button></div>
+ </div>
+ <div class="hero-card"><div class="hero-card-top"><span>EXEMPLE D'ANALYSE COMPARIO</span><span class="tag greenbg">Bon prix</span></div>
+  <div class="muted" style="margin-top:15px">Smartphone Nova X · Offre observée</div><div class="deal-price">649 € <span class="old">799 €</span></div>
+  <div class="green" style="font-weight:750">150 € de moins que le prix de référence affiché</div>
+  <svg class="spark" viewBox="0 0 420 110" preserveAspectRatio="none"><path d="M0 25 L40 32 L80 29 L120 55 L160 47 L200 68 L240 60 L280 76 L320 70 L360 85 L420 90" fill="none" stroke="#315efb" stroke-width="4" stroke-linecap="round"/><path d="M0 25 L40 32 L80 29 L120 55 L160 47 L200 68 L240 60 L280 76 L320 70 L360 85 L420 90 L420 110 L0 110Z" fill="rgba(49,94,251,.10)"/></svg>
+  <div class="hero-stats"><div class="stat"><b>729 €</b><span>Moyenne 6 mois</span></div><div class="stat"><b>619 €</b><span>Plus bas observé</span></div><div class="stat"><b>−11 %</b><span>Vs moyenne</span></div></div>
+  <div class="notice">Données de démonstration. Les relevés réels nécessiteront des sources marchands autorisées.</div>
+ </div>
+</div></section>
+
+<section id="produits"><div class="wrap">
+ <div class="section-head"><div><h2>Explorez les produits</h2><p>Comparez les caractéristiques et les offres de plusieurs marchands.</p></div><span class="tag">Démonstration interactive</span></div>
+ <div class="filters"><input id="filterSearch" placeholder="Filtrer les produits…" oninput="renderProducts()"><select id="categoryFilter" onchange="renderProducts()"><option value="all">Toutes les catégories</option><option value="Téléphonie">Téléphonie</option><option value="Informatique">Informatique</option><option value="Électroménager">Électroménager</option><option value="TV & Audio">TV & Audio</option></select><select id="sortFilter" onchange="renderProducts()"><option value="featured">Trier : pertinence</option><option value="price">Prix croissant</option><option value="discount">Meilleure réduction</option></select></div>
+ <div class="grid" id="productGrid"></div>
+ <div class="comparebar" id="compareBar"><span id="compareCount">0 produit sélectionné</span><div style="display:flex;gap:8px"><button class="btn small" onclick="clearCompare()">Effacer</button><button class="btn" onclick="openCompare()">Comparer maintenant →</button></div></div>
+</div></section>
+
+<section id="prix"><div class="wrap">
+ <div class="section-head"><div><h2>L'historique des prix</h2><p>Comprenez les variations au fil des semaines et des mois.</p></div><span class="tag bluebg">Compario Price Intelligence</span></div>
+ <div class="two-col">
+  <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><h3>Évolution du prix</h3><div class="muted" style="font-size:13px">Smartphone Nova X · exemple fictif</div></div><select id="periodSelect" onchange="updatePeriod()" style="padding:8px;border-radius:9px;background:var(--panel2);color:var(--text);border:1px solid var(--line)"><option value="6">6 derniers mois</option><option value="12">12 derniers mois</option><option value="24">2 ans</option></select></div>
+   <div class="chart-wrap"><svg viewBox="0 0 600 205" preserveAspectRatio="none"><line class="chart-grid" x1="30" y1="30" x2="585" y2="30"/><line class="chart-grid" x1="30" y1="85" x2="585" y2="85"/><line class="chart-grid" x1="30" y1="140" x2="585" y2="140"/><path class="chart-fill" d="M30 50 L95 62 L160 45 L225 95 L290 82 L355 115 L420 103 L485 140 L550 125 L585 150 L585 180 L30 180Z"/><path class="chart-line" d="M30 50 L95 62 L160 45 L225 95 L290 82 L355 115 L420 103 L485 140 L550 125 L585 150"/></svg></div>
+   <div class="legend"><span><i class="dot"></i>Prix observé</span><span>Prix fictifs pour la démonstration</span></div>
+   <div class="hero-stats" style="margin-top:18px"><div class="stat"><b>729 €</b><span>Prix moyen</span></div><div class="stat"><b>619 €</b><span>Plus bas relevé</span></div><div class="stat"><b>799 €</b><span>Plus haut relevé</span></div></div>
+  </div>
+  <div class="panel"><h3>Ce que Compario analyse</h3><p class="muted" style="font-size:13px">Chaque offre est replacée dans son contexte historique.</p>
+   <div class="timeline">
+    <div class="event"><i class="event-mark"></i><div><strong>Prix actuel : 649 €</strong><small>Offre observée aujourd'hui · marchand de démonstration</small></div></div>
+    <div class="event"><i class="event-mark"></i><div><strong>Moyenne des 6 derniers mois : 729 €</strong><small>Environ 11 % au-dessous de la moyenne</small></div></div>
+    <div class="event"><i class="event-mark"></i><div><strong>Meilleur prix observé : 619 €</strong><small>Historique disponible dans cet exemple</small></div></div>
+    <div class="event"><i class="event-mark"></i><div><strong>Promotions précédentes</strong><small>Soldes, ventes privées, opérations marchands et événements commerciaux</small></div></div>
+   </div>
+   <div class="notice">Compario distinguera les prix réellement relevés, les prix de référence annoncés et les promotions vérifiées. Une réduction affichée ne sera pas automatiquement qualifiée de bonne affaire.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="promotions"><div class="wrap">
+ <div class="section-head"><div><h2>Toutes les promotions, toute l'année</h2><p>Pas seulement le Black Friday : chaque baisse de prix compte.</p></div></div>
+ <div class="feature-grid">
+  <div class="feature"><div class="feature-icon">🛍️</div><h3>Événements commerciaux</h3><p>Black Friday, Cyber Monday, French Days, Prime Day, soldes d'hiver et d'été, rentrée et fêtes.</p></div>
+  <div class="feature"><div class="feature-icon">🏷️</div><h3>Promotions des marchands</h3><p>Offres ponctuelles, ventes privées, déstockages et réductions ordinaires, même sans événement.</p></div>
+  <div class="feature"><div class="feature-icon">📅</div><h3>Comparaison dans le temps</h3><p>Comparez une offre aux promotions précédentes et aux prix observés les mois ou années passés.</p></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="section-head" style="margin-bottom:0"><div><h3>Exemple de calendrier des promotions</h3><p>Un produit, plusieurs périodes, un historique à consulter.</p></div><span class="tag greenbg">Exemple fictif</span></div>
+  <div class="timeline" style="grid-template-columns:repeat(4,1fr);gap:10px">
+   <div class="stat"><span>JANVIER · SOLDES</span><b>699 €</b><small class="muted">Prix observé</small></div><div class="stat"><span>JUIN · PROMO</span><b>679 €</b><small class="muted">Offre ponctuelle</small></div><div class="stat"><span>NOVEMBRE · BF</span><b>629 €</b><small class="muted">Black Friday</small></div><div class="stat"><span>DÉCEMBRE · NOËL</span><b>649 €</b><small class="muted">Offre marchande</small></div>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="section-head"><div><h2>Trouvez le produit adapté à votre besoin</h2><p>Un premier assistant de recommandation en quelques choix.</p></div></div>
+ <div class="panel quiz"><div class="quiz-controls">
+  <div><label for="quizCategory">Que recherchez-vous ?</label><select id="quizCategory"><option>Smartphone</option><option>Ordinateur portable</option><option>Lave-linge</option><option>Télévision</option></select></div>
+  <div><label for="quizBudget">Votre budget</label><select id="quizBudget"><option value="300">Moins de 300 €</option><option value="700" selected>300 à 700 €</option><option value="1200">700 à 1 200 €</option><option value="2000">Plus de 1 200 €</option></select></div>
+  <div><label for="quizPriority">Votre priorité</label><select id="quizPriority"><option>Meilleur rapport qualité/prix</option><option>Performances</option><option>Durabilité et réparabilité</option><option>Prix le plus bas</option></select></div>
+  <button class="btn primary" onclick="runQuiz()">Voir ma recommandation →</button>
+ </div><div class="panel" style="background:var(--panel2);box-shadow:none"><span class="tag bluebg">Assistant Compario</span><h3 style="margin-top:12px">Une recommandation qui tient compte de vos critères.</h3><p class="muted" id="quizResult">Répondez aux trois questions pour obtenir une suggestion de démonstration.</p></div></div>
+</div></section>
+
+<section id="pro"><div class="wrap"><div class="pro-banner"><div><span class="tag" style="background:rgba(255,255,255,.17);color:white">POUR ALLER PLUS LOIN</span><h2 style="font-size:30px;margin:12px 0 4px">Compario Pro</h2><p>Des outils avancés pour les utilisateurs exigeants, les professionnels et les entreprises : analyses approfondies, historiques étendus, alertes personnalisées, tableaux de bord et rapports exportables.</p><div style="font-size:13px;color:#d7e1ff">Compario reste accessible gratuitement. Pro viendra enrichir l'expérience lorsque la communauté sera développée.</div></div><div><button class="btn" onclick="showToast('Compario Pro est prévu pour une prochaine phase. Aucun abonnement n’est proposé pour le moment.')">Découvrir Pro →</button></div></div></div></section>
+
+<section><div class="wrap"><div class="section-head"><div><h2>Comment Compario évalue une bonne affaire</h2><p>Un prix bas ne suffit pas : la qualité du produit compte aussi.</p></div></div>
+ <div class="feature-grid">
+  <div class="feature"><div class="feature-icon">⚖️</div><h3>Rapport qualité/prix</h3><p>Un équilibre entre le prix, les caractéristiques et les besoins réels.</p></div>
+  <div class="feature"><div class="feature-icon">🔧</div><h3>Durabilité & réparabilité</h3><p>Prendre en compte la durée de vie, la réparabilité et les informations disponibles.</p></div>
+  <div class="feature"><div class="feature-icon">⭐</div><h3>Avis & performances</h3><p>Mettre en perspective les retours utilisateurs et les tests disponibles.</p></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap footerrow"><div><strong style="color:var(--text)">compario</strong><br>Comparez mieux. Achetez au bon moment.</div><div>À propos · Fonctionnement · Confidentialité · Contact</div><div>© 2026 Compario — Prototype de démonstration</div></div><div class="wrap notice">Important : cette version est un prototype. Les prix, produits, historiques et marchands affichés sont fictifs. Une mise en production nécessitera des sources de données fiables et autorisées, une base de données, un système de collecte, des comptes utilisateurs et les pages légales.</div></footer>
+
+<div class="modal" id="compareModal"><div class="modal-card"><div class="modal-head"><h2>Votre comparaison</h2><button class="iconbtn" onclick="closeCompare()">✕</button></div><div id="compareContent"></div><div class="notice">Les produits et spécifications sont fictifs. Les données réelles devront être vérifiées et actualisées auprès de sources autorisées.</div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+{id:1,name:"Nova X 256 Go",brand:"Nova",category:"Téléphonie",price:649,old:799,discount:19,icon:"📱",rating:"4,6/5",memory:"256 Go",screen:"6,5 pouces",battery:"5 000 mAh",desc:"Smartphone polyvalent · 5G"},
+{id:2,name:"Orion 14 Pro",brand:"Orion",category:"Informatique",price:899,old:999,discount:10,icon:"💻",rating:"4,7/5",memory:"16 Go RAM",screen:"14 pouces",battery:"Jusqu'à 12 h",desc:"Ordinateur portable · 512 Go SSD"},
+{id:3,name:"Lave-linge Aqua 9",brand:"Aqua",category:"Électroménager",price:479,old:599,discount:20,icon:"🧺",rating:"4,4/5",memory:"9 kg",screen:"Classe A",battery:"72 dB",desc:"Lave-linge hublot · 1 400 tr/min"},
+{id:4,name:"Vision OLED 55",brand:"Vision",category:"TV & Audio",price:1099,old:1399,discount:21,icon:"📺",rating:"4,8/5",memory:"55 pouces",screen:"OLED 4K",battery:"120 Hz",desc:"Téléviseur connecté · HDR"},
+{id:5,name:"Pulse Buds",brand:"Pulse",category:"TV & Audio",price:129,old:169,discount:24,icon:"🎧",rating:"4,3/5",memory:"Bluetooth",screen:"Réduction bruit",battery:"30 h",desc:"Écouteurs sans fil"},
+{id:6,name:"Nova Lite",brand:"Nova",category:"Téléphonie",price:249,old:279,discount:11,icon:"📱",rating:"4,2/5",memory:"128 Go",screen:"6,1 pouces",battery:"4 500 mAh",desc:"Smartphone accessible · 5G"}
+];
+let selected=[],filtered=products;
+function money(n){return n.toLocaleString('fr-FR')+" €"}
+function renderProducts(){
+ const q=(document.getElementById('filterSearch').value||'').toLowerCase(),cat=document.getElementById('categoryFilter').value,sort=document.getElementById('sortFilter').value;
+ filtered=products.filter(p=>(cat==='all'||p.category===cat)&&[p.name,p.brand,p.category,p.desc].join(' ').toLowerCase().includes(q));
+ if(sort==='price')filtered.sort((a,b)=>a.price-b.price);if(sort==='discount')filtered.sort((a,b)=>b.discount-a.discount);
+ document.getElementById('productGrid').innerHTML=filtered.map(p=>`<article class="product"><div class="product-art"><small class="tag greenbg">−${p.discount}% · exemple</small>${p.icon}</div><div class="product-body"><span class="sub">${p.brand} · ${p.category}</span><h3>${p.name}</h3><div class="sub">${p.desc}</div><div class="price-row"><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span></div><div class="product-meta"><span class="tag">★ ${p.rating}</span><span class="tag">Prix démo</span></div><div class="product-actions"><button class="btn small" onclick="toggleCompare(${p.id})">${selected.includes(p.id)?'✓ Ajouté':'＋ Comparer'}</button><button class="btn small primary" onclick="showProduct(${p.id})">Détails</button></div></div></article>`).join('')||'<div class="panel">Aucun produit ne correspond à votre recherche.</div>';
+ updateCompareBar();
+}
+function toggleCompare(id){if(selected.includes(id))selected=selected.filter(x=>x!==id);else if(selected.length<4)selected.push(id);else{showToast('Vous pouvez comparer jusqu’à 4 produits.');return}renderProducts()}
+function updateCompareBar(){let b=document.getElementById('compareBar');b.classList.toggle('show',selected.length>0);document.getElementById('compareCount').textContent=selected.length+' produit'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'')}
+function clearCompare(){selected=[];renderProducts()}
+function openCompare(){if(!selected.length)return;let ps=selected.map(id=>products.find(p=>p.id===id));let rows=[['Prix',p=>money(p.price)],['Marque',p=>p.brand],['Catégorie',p=>p.category],['Note de démonstration',p=>p.rating],['Caractéristique 1',p=>p.memory],['Caractéristique 2',p=>p.screen],['Caractéristique 3',p=>p.battery]];document.getElementById('compareContent').innerHTML='<table class="compare-table"><tr><th>Critère</th>'+ps.map(p=>'<th>'+p.name+'</th>').join('')+'</tr>'+rows.map(r=>'<tr><th>'+r[0]+'</th>'+ps.map(p=>'<td>'+r[1](p)+'</td>').join('')+'</tr>').join('')+'</table>';document.getElementById('compareModal').classList.add('open')}
+function closeCompare(){document.getElementById('compareModal').classList.remove('open')}
+function showProduct(id){let p=products.find(x=>x.id===id);document.getElementById('compareContent').innerHTML=`<div style="font-size:48px">${p.icon}</div><h3>${p.name}</h3><p class="muted">${p.desc}</p><div class="deal-price">${money(p.price)}</div><p>Prix moyen 6 mois : ${money(p.price+55)} · Plus bas observé : ${money(p.price-30)}</p><p>Marchands de démonstration : Boutique A, Boutique B, Boutique C.</p><button class="btn primary" onclick="toggleCompare(${p.id});closeCompare()">Ajouter au comparateur</button>`;document.getElementById('compareModal').classList.add('open')}
+function doSearch(){let v=document.getElementById('searchInput').value;document.getElementById('filterSearch').value=v;renderProducts();scrollToId('produits')}
+function quickSearch(v){document.getElementById('searchInput').value=v;doSearch()}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function updatePeriod(){let v=document.getElementById('periodSelect').value;showToast(v==='24'?'Affichage prévu : historique sur 2 ans.':'Période sélectionnée : '+v+' mois.')}
+function runQuiz(){let c=document.getElementById('quizCategory').value,b=+document.getElementById('quizBudget').value,p=document.getElementById('quizPriority').value;let match=products.filter(x=>(c==='Smartphone'?x.category==='Téléphonie':c==='Ordinateur portable'?x.category==='Informatique':c==='Lave-linge'?x.category==='Électroménager':x.category==='TV & Audio')&&x.price<=b);let result=match.sort((a,z)=>a.price-z.price)[0];document.getElementById('quizResult').textContent=result?`Selon votre budget et votre recherche, nous vous suggérons ${result.name} à ${money(result.price)} (donnée fictive). Priorité indiquée : ${p.toLowerCase()}. Consultez sa fiche et comparez-la aux autres produits.`:'Aucun produit de démonstration ne correspond exactement à ces critères. Le catalogue réel proposera davantage de choix.'}
+function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+document.getElementById('themeBtn').onclick=()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';document.getElementById('themeBtn').textContent=dark?'☀':'☾'};
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+document.getElementById('compareModal').addEventListener('click',e=>{if(e.target.id==='compareModal')closeCompare()});
+renderProducts();
+</script>
+</body></html>
